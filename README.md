@@ -4,6 +4,10 @@ Signed firmware for the **ASR BMCU Helper** (ESP32) and the **ASR BMCU Bridge** 
 
 Copyright (c) 2026 ASR-LLC. All rights reserved.
 
+## Printers
+
+The Helper runs a BMCU as an AMS on the Bambu Lab **A1** (set to AMS mode) and the **P2S** (with its buffer fitted; tested on P2S firmware 01.01.03.00). The A1 Mini, P1 and X1 are expected to work like the A1 and are being confirmed during the beta.
+
 ## Files
 
 | File | What it is |
@@ -15,7 +19,7 @@ Copyright (c) 2026 ASR-LLC. All rights reserved.
 `version.txt` has two lines:
 
 ```
-helper 1.1.0-dev.1
+helper 1.2.0
 bridge 0.1.3
 ```
 
@@ -40,6 +44,8 @@ This repository stays **public** so the Helpers can download without logging in.
    The user flashes the BMCU from the stored file (Flash BMCU page). Once the BMCU is back on the printer and reports the new bridge, the Helper checks the waiting firmware again and starts it, without a second download.
 7. **Bridge-only releases** (same Helper, new bridge) store `bridge.bin` the same way and show **BMCU update ready**.
 
+Settings, profiles and rules are kept across updates. When an update adds a profile value, saved profiles get its default on the first start.
+
 Any signed Helper `.bin` can also be installed by hand on the Helper's **/update** page, including an older one (a deliberate roll-back).
 
 ## First install
@@ -54,4 +60,4 @@ A new ESP32 is flashed once over USB with the Arduino IDE. After that, updates c
 - The BMCU flasher is a port of BMCU-Flasher by Paweł Jarczak: MIT. Its notice is shown on the Helper's Flash BMCU page.
 
 ---
-Document history: 1.0 (2026-11-11), written with ASR BMCU Helper 1.0.0-dev.10. 1.1 (2026-11-11): the update start-up and Restart to update (Helper 1.0.0-dev.15). 1.2 (2026-11-12): Helper 1.0.0 released; the first-install pointer names the Beta Tester Guide (the separate User Manual was dropped); signing tool 1.1.1 or later, which refuses a .bin that isn't the Helper's. 1.3 (2026-11-24): Helper 1.1.0-dev.1 — gen-2 printer support (the AHB identity reply, so P2S-class printers accept the device) and the OLED engaged detail screen with the tension bar; the maintainer publishing steps were moved out of this reader-facing README.
+Document history: 1.0 (2026-11-11), written with ASR BMCU Helper 1.0.0-dev.10. 1.1 (2026-11-11): the update start-up and Restart to update (Helper 1.0.0-dev.15). 1.2 (2026-11-12): Helper 1.0.0 released; the first-install pointer names the Beta Tester Guide (the separate User Manual was dropped); signing tool 1.1.1 or later, which refuses a .bin that isn't the Helper's. 1.3 (2026-11-24): Helper 1.1.0-dev.1 — gen-2 printer support (the AHB identity reply, so P2S-class printers accept the device) and the OLED engaged detail screen with the tension bar; the maintainer publishing steps were moved out of this reader-facing README. 1.4 (2026-12-02): Helper 1.2.0 released (`version.txt` example updated); new Printers section (A1 and P2S); settings and profiles are kept across updates. Correction to 1.3: the AHB identity reply turned out to be wrong and was removed in 1.1.0-dev.2; the P2S accepts the Helper through its answers to the printer's certification queries.
